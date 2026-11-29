@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Resort forest park")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a119de83fd6c30abaf401ab115c996b39f15ab40")]
 [assembly: System.Reflection.AssemblyProductAttribute("Resort forest park")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Resort forest park")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

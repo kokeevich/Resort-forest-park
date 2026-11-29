@@ -3,8 +3,12 @@
   "WorkspaceRootPath": "C:\\Progects\\Resort forest park\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{60FBBEB0-608D-4D84-A21A-025B041114D8}|Resort forest park\\Resort forest park.csproj|c:\\progects\\resort forest park\\resort forest park\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{60FBBEB0-608D-4D84-A21A-025B041114D8}|Resort forest park\\Resort forest park.csproj|solutionrelative:resort forest park\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{7A6AE502-6631-D647-6A5F-4DBB7FE89B0E}|Resort forest park\\Resort forest park.csproj|c:\\progects\\resort forest park\\resort forest park\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{7A6AE502-6631-D647-6A5F-4DBB7FE89B0E}|Resort forest park\\Resort forest park.csproj|solutionrelative:resort forest park\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7A6AE502-6631-D647-6A5F-4DBB7FE89B0E}|Resort forest park\\Resort forest park.csproj|c:\\progects\\resort forest park\\resort forest park\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7A6AE502-6631-D647-6A5F-4DBB7FE89B0E}|Resort forest park\\Resort forest park.csproj|solutionrelative:resort forest park\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -19,6 +23,18 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "C:\\Progects\\Resort forest park\\Resort forest park\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "Resort forest park\\MainWindow.xaml",
+              "ToolTip": "C:\\Progects\\Resort forest park\\Resort forest park\\MainWindow.xaml",
+              "RelativeToolTip": "Resort forest park\\MainWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-29T18:56:22.893Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "MainWindow.xaml.cs",
               "DocumentMoniker": "C:\\Progects\\Resort forest park\\Resort forest park\\MainWindow.xaml.cs",
               "RelativeDocumentMoniker": "Resort forest park\\MainWindow.xaml.cs",
@@ -26,8 +42,7 @@
               "RelativeToolTip": "Resort forest park\\MainWindow.xaml.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-29T18:56:21.05Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-29T18:56:21.05Z"
             }
           ]
         }
