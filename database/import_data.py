@@ -1,4 +1,4 @@
-"""Create a new rental database from the four supplied workbooks."""
+"""Generate a SQL Server import script from the four supplied workbooks."""
 import argparse
 import base64
 from contextlib import closing
@@ -7,8 +7,6 @@ import hashlib
 import os
 from pathlib import Path
 import re
-import sqlite3
-import tempfile
 
 from openpyxl import load_workbook
 
@@ -31,75 +29,73 @@ def password_fields(password):
     return tuple(base64.b64encode(value).decode("ascii") for value in (digest, salt))
 
 
-def import_records(db):
-    roles = {name: key for key, name in db.execute("SELECT id, name FROM roles")}
+def sql_value(value):
+    if value is None:
+        return "NULL"
+    if isinstance(value, int):
+        return str(int(value))
+    return "N'" + value.replace("'", "''") + "'"
+
+
+def insert(statements, table, *values):
+    literals = ", ".join(map(sql_value, values))
+    statements.append(f"INSERT INTO dbo.{table} VALUES ({literals});")
+
+
+def import_records(statements):
+    roles = {"Продавец": 1, "Старший смены": 2, "Администратор": 3}
     photos = {path.stem: path.name for path in (SOURCE / "Сотрудники_import").glob("*.jp*g")}
     for key, role, name, login, password, last_login, outcome in rows("Сотрудники*.xlsx"):
         employee_id = int(key.removeprefix("ID "))
         login = login.strip().lower()
-        db.execute(
-            "INSERT INTO employees VALUES (?, ?, ?, ?, ?, ?, ?)",
-            (employee_id, roles[role], name.strip(), login,
-             *password_fields(password), photos.get(name.split()[0])),
-        )
+        insert(statements, "employees", employee_id, roles[role], name.strip(), login,
+               *password_fields(password), photos.get(name.split()[0]))
         timestamp = datetime.strptime(last_login, "%d:%m:%Y %H:%M:%S")
-        db.execute(
-            "INSERT INTO login_attempts(employee_id, entered_login, attempted_at, succeeded) VALUES (?, ?, ?, ?)",
-            (employee_id, login, moscow_to_utc(timestamp), outcome == "Успешно"),
-        )
+        insert(statements, "login_attempts (employee_id, entered_login, attempted_at, succeeded)",
+               employee_id, login, moscow_to_utc(timestamp), outcome == "Успешно")
 
     for name, code, passport, birth, address, email, _password in rows("Клиенты*.xlsx"):
         series, number = re.fullmatch(r"Серия (\d{4}) Номер (\d{6})", passport).groups()
-        db.execute(
-            "INSERT INTO clients VALUES (?, ?, ?, ?, ?, ?, ?, NULL)",
-            (code, name.strip(), email.strip(), address.strip(), birth.date().isoformat(), series, number),
-        )
+        insert(statements, "clients", code, name.strip(), email.strip(), address.strip(),
+               birth.date().isoformat(), series, number, None)
 
     service_ids = set()
     for key, name, code, price in rows("Услуги*.xlsx"):
-        db.execute("INSERT INTO services VALUES (?, ?, ?, ?)", (key, code, name, price * 100))
+        insert(statements, "services", key, code, name, price * 100)
         service_ids.add(key)
 
     missing_services = set()
+    statements.append("SET IDENTITY_INSERT dbo.orders ON;")
     for key, code, date, time, client, services, status, closed, duration in rows("Заказы*.xlsx"):
         amount, unit = duration.split()
         minutes = int(amount) * (1 if unit.startswith("минут") else 60)
-        db.execute(
-            "INSERT INTO orders VALUES (?, ?, NULL, ?, ?, ?, ?, ?)",
-            (key, client, code, moscow_to_utc(datetime.combine(date, time)), minutes,
-             status, closed.date().isoformat() if closed else None),
-        )
+        insert(statements, "orders (id, client_code, employee_id, source_code, created_at, duration_minutes, status, closed_at)",
+               key, client, None, code, moscow_to_utc(datetime.combine(date, time)),
+               minutes, status, closed.date().isoformat() if closed else None)
         for line, service in enumerate(services.split(","), start=1):
             service_id = int(service)
             if service_id not in service_ids and service_id not in missing_services:
-                db.execute("INSERT INTO services(id) VALUES (?)", (service_id,))
+                insert(statements, "services (id)", service_id)
                 missing_services.add(service_id)
-            db.execute("INSERT INTO order_items VALUES (?, ?, ?, NULL)", (key, line, service_id))
+            insert(statements, "order_items", key, line, service_id, None)
+    statements.append("SET IDENTITY_INSERT dbo.orders OFF;")
     return sorted(missing_services)
 
 
 def moscow_to_utc(value):
-    return (value - timedelta(hours=3)).isoformat(timespec="seconds") + "Z"
+    return (value - timedelta(hours=3)).isoformat(timespec="seconds") + "+00:00"
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("database", type=Path, help="Path to a new SQLite database")
-    destination = parser.parse_args().database.resolve()
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=destination.parent) as temp:
-        source = Path(temp) / "import.sqlite"
-        with closing(sqlite3.connect(source)) as db:
-            db.executescript((ROOT / "database" / "schema.sql").read_text(encoding="utf-8"))
-            with db:
-                missing = import_records(db)
-                if db.execute("PRAGMA foreign_key_check").fetchone():
-                    raise ValueError("Foreign key check failed")
-            for table in ("employees", "login_attempts", "clients", "orders", "order_items"):
-                count, = db.execute(f"SELECT COUNT(*) FROM {table}").fetchone()
-                print(f"{table}: {count}")
-        source.chmod(0o600)
-        os.link(source, destination)
+    parser.add_argument("output", type=Path, help="Path to a new SQL Server import script")
+    destination = parser.parse_args().output
+    statements = ["USE ResortForestPark;", "GO", "", "SET XACT_ABORT ON;", "BEGIN TRANSACTION;"]
+    missing = import_records(statements)
+    statements += ["COMMIT;", "GO", ""]
+    with destination.open("x", encoding="utf-8-sig") as script:
+        script.write("\n".join(statements))
+    print(f"Import script: {destination}")
     print(f"Service IDs missing from the catalog ({len(missing)}): {', '.join(map(str, missing))}")
 
 

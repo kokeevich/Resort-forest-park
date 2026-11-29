@@ -46,7 +46,7 @@ internal static class Controls
     {
         var text = error is InvalidOperationException
             ? error.Message
-            : "Не удалось обратиться к базе. Проверьте путь RESORT_DB и доступ к файлу, затем повторите действие.";
+            : "Не удалось обратиться к базе. Проверьте имя экземпляра SQL Server в connection.txt и права доступа к базе ResortForestPark, затем повторите действие.";
         MessageBox.Show(owner, text, "Курортный лесопарк", MessageBoxButton.OK, MessageBoxImage.Warning);
     }
 }

@@ -36,8 +36,8 @@ public sealed class Authentication(RentalStore store, string workstation)
         Employee? employee = null;
         using (var lookup = Command(connection, transaction, """
             SELECT id, role_id, full_name, login, password_hash, password_salt, photo
-            FROM employees WHERE login = $login
-            """, ("$login", login)))
+            FROM dbo.employees WHERE login = @login
+            """, ("@login", login)))
         using (var reader = lookup.ExecuteReader())
         {
             if (reader.Read())
@@ -55,10 +55,10 @@ public sealed class Authentication(RentalStore store, string workstation)
         var success = CryptographicOperations.FixedTimeEquals(expected, digest) &&
             employee is not null && (!requiresCaptcha || validCaptcha);
         using var audit = Command(connection, transaction, """
-            INSERT INTO login_attempts(employee_id, entered_login, attempted_at, succeeded)
-            VALUES ($employee, $login, $now, $success)
-            """, ("$employee", employee?.Id), ("$login", login), ("$now", Stamp(now)),
-            ("$success", success));
+            INSERT INTO dbo.login_attempts(employee_id, entered_login, attempted_at, succeeded)
+            VALUES (@employee, @login, @now, @success)
+            """, ("@employee", employee?.Id), ("@login", login), ("@now", now),
+            ("@success", success));
         audit.ExecuteNonQuery();
         var nextGate = success
             ? new LoginGate(0, null)

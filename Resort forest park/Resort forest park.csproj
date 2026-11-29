@@ -11,8 +11,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.28" />
-    <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="3.53.3" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.8" />
+    <Content Include="../connection.txt" Link="connection.txt" CopyToOutputDirectory="Always" CopyToPublishDirectory="Always" />
     <Resource Include="../Общие ресурсы/общее/logo.png" Link="Assets/logo.png" />
     <Resource Include="../Общие ресурсы/общее/logo.ico" Link="Assets/logo.ico" />
     <Resource Include="../Сессия 1/импорт/Сотрудники_import/*.jp*g" Link="Assets/Employees/%(Filename)%(Extension)" />

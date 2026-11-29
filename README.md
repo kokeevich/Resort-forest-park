@@ -4,16 +4,22 @@
 
 ## Запуск
 
-Из корня репозитория выполните в PowerShell. Нужны Python 3.10+ с SQLite 3.37+ и .NET SDK, поддерживающий .NET 8.
+1. Откройте [database/schema.sql](database/schema.sql) в SQL Server Management Studio и выполните на своём экземпляре SQL Server. Скрипт создаёт базу `ResortForestPark`, таблицы и роли. Выполните его один раз. Учётной записи для установки нужно право создания базы.
+2. В [connection.txt](connection.txt) измените только значение `Server=`: `.\SQLEXPRESS` для локального именованного экземпляра, `.` для локального экземпляра по умолчанию или `КОМПЬЮТЕР\ИМЯ_ЭКЗЕМПЛЯРА` для удалённого. Приложение подключается от текущей учётной записи Windows. Она должна иметь доступ на чтение и запись в `ResortForestPark`.
+3. Сгенерируйте скрипт импорта из исходных книг и один раз выполните его в SSMS после схемы. Для генерации нужен Python с openpyxl.
 
 ```powershell
 python -m pip install openpyxl==3.1.5
-python database/import_data.py database/resort.sqlite
-$env:RESORT_DB = (Resolve-Path 'database/resort.sqlite').Path
+python database/import_data.py database/import.generated.sql
+```
+
+Запустите приложение из корня репозитория. При сборке `connection.txt` копируется рядом с исполняемым файлом. В уже собранной поставке измените файл рядом с EXE.
+
+```powershell
 dotnet run --project 'Resort forest park/Resort forest park.csproj'
 ```
 
-Импорт выполняется один раз для каждой базы. Для повторного импорта укажите новый путь. Тестовые учётные записи трёх ролей находятся в исходной книге «Сотрудники_import.xlsx». Для работы нескольких экземпляров на одном компьютере задайте один и тот же путь `RESORT_DB`. SQLite в этой поставке используется как общая база для процессов на одном компьютере.
+Тестовые учётные записи для входа в приложение находятся в исходной книге «Сотрудники_import.xlsx». Для локального SQL Server настройка `TrustServerCertificate=True` позволяет использовать самоподписанный сертификат. Для удалённого сервера с доверенным сертификатом установите `TrustServerCertificate=False`.
 
 На Linux доступна сборка с таргетингом Windows. Из корня репозитория с .NET SDK 10:
 

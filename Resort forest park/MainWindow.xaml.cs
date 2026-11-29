@@ -12,7 +12,7 @@ namespace Resort_forest_park;
 
 public partial class MainWindow : Window
 {
-    private readonly RentalStore store = new(RentalStore.DatabasePath());
+    private readonly RentalStore store = new();
     private readonly Authentication auth;
     private readonly DispatcherTimer timer = new() { Interval = TimeSpan.FromSeconds(1) };
     private RentalSession? session;
@@ -299,7 +299,7 @@ public partial class MainWindow : Window
         SetPage("История входа");
         var page = Page(out var tools);
         tools.Children.Add(Controls.Text("Логин"));
-        var query = new TextBox { Width = 220, Margin = new Thickness(8, 4, 12, 4) };
+        var query = new TextBox { Width = 220, MaxLength = 100, Margin = new Thickness(8, 4, 12, 4) };
         tools.Children.Add(query);
         var sorting = new ComboBox { Width = 160, Margin = new Thickness(0, 4, 12, 4) };
         sorting.Items.Add("Сначала новые");
