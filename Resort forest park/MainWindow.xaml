@@ -1,12 +1,30 @@
-﻿<Window x:Class="Resort_forest_park.MainWindow"
+<Window x:Class="Resort_forest_park.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:Resort_forest_park"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
-
-    </Grid>
+        Title="Курортный лесопарк — вход" Width="1120" Height="760"
+        MinWidth="880" MinHeight="610" WindowStartupLocation="CenterScreen"
+        Style="{StaticResource {x:Type Window}}">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="{StaticResource Secondary}" Padding="22,12">
+            <DockPanel>
+                <Image DockPanel.Dock="Left" Source="/Assets/logo.png" Width="54" Height="54"
+                       Stretch="Uniform" Margin="0,0,14,0" />
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Image x:Name="EmployeePhoto" Width="46" Height="46" Stretch="Uniform" Margin="0,0,10,0" />
+                    <StackPanel>
+                        <TextBlock x:Name="EmployeeLabel" />
+                        <TextBlock x:Name="SessionClock" FontWeight="Bold" />
+                    </StackPanel>
+                    <Button x:Name="SignOutButton" Content="Выйти" Margin="14,0,0,0" Click="SignOut" />
+                </StackPanel>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Курортный лесопарк" FontWeight="Bold" FontSize="23" />
+                    <TextBlock x:Name="PageTitle" FontSize="16" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <TextBlock x:Name="Notice" DockPanel.Dock="Top" Margin="22,8,22,0"
+                   TextWrapping="Wrap" Foreground="#752719" />
+        <ContentControl x:Name="Workspace" Margin="22,10,22,20" />
+    </DockPanel>
 </Window>
