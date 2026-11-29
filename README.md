@@ -27,12 +27,6 @@ dotnet build 'Resort forest park.slnx' -p:EnableWindowsTargeting=true --artifact
 | Материал | Файл |
 | --- | --- |
 | Анализ предметной области | [Анализ](docs/domain-analysis.md) |
-| ERD | [Draw.io](docs/diagrams/erd.drawio) · [PDF](docs/diagrams/erd.pdf) |
-| Прецеденты | [Draw.io](docs/diagrams/use-cases.drawio) · [PDF](docs/diagrams/use-cases.pdf) |
-| Физическая модель | [SQL](database/schema.sql) · [Draw.io](docs/diagrams/physical-model.drawio) · [PDF](docs/diagrams/physical-model.pdf) |
+| Прецеденты, ERD и карта экранов | [Единый PDF](docs/diagrams/diagrams.pdf) · [Draw.io](docs/diagrams/diagrams.drawio) |
+| Физическая модель SQL Server | [SQL](database/schema.sql) |
 | Словарь данных | [XLSX](docs/data-dictionary.xlsx) |
-| Авторизация | [Draw.io](docs/diagrams/activity-authentication.drawio) · [PDF](docs/diagrams/activity-authentication.pdf) |
-| Разграничение прав | [Draw.io](docs/diagrams/activity-access.drawio) · [PDF](docs/diagrams/activity-access.pdf) |
-| Капча | [Draw.io](docs/diagrams/activity-captcha.drawio) · [PDF](docs/diagrams/activity-captcha.pdf) |
-| Оформление заказа | [Draw.io](docs/diagrams/activity-order.drawio) · [PDF](docs/diagrams/activity-order.pdf) |
-| Каркас интерфейса | [Draw.io](docs/diagrams/wireframe.drawio) · [PDF](docs/diagrams/wireframe.pdf) |
