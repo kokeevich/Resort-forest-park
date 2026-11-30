@@ -26,11 +26,11 @@ Server=ВАШ_СЕРВЕР;Database=ResortForestPark;Integrated Security=True;En
 
 ### 2. Создание базы данных
 
-Выполните скрипт [БД/Создание БД.sql](БД/Создание БД.sql) в SQL Server Management Studio или azuresql Tools. Скрипт создаст базу данных `ResortForestPark` и все необходимые таблицы.
+Выполните скрипт [БД/Создание БД.sql](БД/Создание%20БД.sql) в SQL Server Management Studio или azuresql Tools. Скрипт создаст базу данных `ResortForestPark` и все необходимые таблицы.
 
 ### 3. Заполнение тестовыми данными
 
-Выполните скрипт [БД/Заполнение данными.sql](БД/Заполнение данными.sql) для заполнения базы тестовыми данными.
+Выполните скрипт [БД/Заполнение данными.sql](БД/Заполнение%20данными.sql) для заполнения базы тестовыми данными.
 
 ### 4. Запуск приложения
 
@@ -69,9 +69,9 @@ dotnet run --project 'Resort forest park/Resort forest park.csproj'
 
 | Материал | Файл |
 | --- | --- |
-| Анализ предметной области | [domain-analysis.md](docs/domain-analysis.md) |
-| ER-диаграмма | [diagrams.drawio](docs/diagrams/diagrams.drawio) |
-| ER-диаграмма (PDF) | [diagrams.pdf](docs/diagrams/diagrams.pdf) |
+| Диаграммы (Draw.io) | [Диаграммы.drawio](Диаграммы.drawio) |
+| Диаграммы (PDF) | [Диаграммы.pdf](Диаграммы.pdf) |
 | Схема базы данных | [SQL](БД/Создание%20БД.sql) |
 | Тестовые данные | [SQL](БД/Заполнение%20данными.sql) |
-| Словарь данных | [data-dictionary.xlsx](docs/data-dictionary.xlsx) |
+| Данные для импорта | [Excel](БД/import.xlsx) |
+| Словарь данных | [Словарь данных.xlsx](Словарь%20данных.xlsx) |
